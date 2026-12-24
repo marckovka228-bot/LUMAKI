@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: Unsigned Windows reproducibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'marckovka228-bot/LUMAKI' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: [A, B]
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify every tracked source byte
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $listed = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          $tracked = @(git ls-files)
+          if ($LASTEXITCODE) { throw 'git ls-files failed' }
+          foreach ($line in Get-Content -LiteralPath 'SOURCE-MANIFEST.sha256') {
+            if ($line -eq '') { continue }
+            if ($line -notmatch '^([A-Fa-f0-9]{64})  (.+)$') { throw 'Malformed source manifest' }
+            $hash = $Matches[1]; $file = $Matches[2]
+            if ($file -eq 'SOURCE-MANIFEST.sha256' -or $file -notin $tracked -or -not $listed.Add($file)) { throw "Invalid manifest path: $file" }
+            if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $hash) { throw "Source mismatch: $file" }
+          }
+          if ($listed.Count -ne ($tracked.Count - 1)) { throw 'Manifest count differs from tracked source' }
+          Write-Host "Verified $($listed.Count) manifest entries at $(git rev-parse HEAD)"
+      - name: Build unsigned application from fresh hosted VM
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          cmd.exe /d /c restore-compiler.cmd
+          if ($LASTEXITCODE) { throw 'Pinned tool restore failed' }
+          cmd.exe /d /c package.cmd
+          if ($LASTEXITCODE) { throw 'Compile failed' }
+          $names = @('LUMAKI.exe','LUMAKI-Setup-x64.exe','LUMAKI-Portable-x64.zip','Bundle13.exe')
+          $results = foreach ($name in $names) {
+            $file = Get-Item -LiteralPath $name
+            $hash = (Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash
+            Write-Host "$name $hash $($file.Length) bytes"
+            [PSCustomObject]@{Artifact=$name;SHA256=$hash;Size=$file.Length}
+          }
+          New-Item -ItemType Directory -Path checksums | Out-Null
+          $results | ConvertTo-Json | Set-Content -LiteralPath checksums/SHA256.json -Encoding utf8
+          "Runner image: $env:ImageOS $env:ImageVersion" | Set-Content -LiteralPath checksums/runner.txt -Encoding utf8
+      - name: Compile QA and verify cloud-disabled proof
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          cmd.exe /d /c qa.cmd
+          if ($LASTEXITCODE) { throw 'QA compilation failed' }
+          cmd.exe /d /c verify-cloud-disabled.cmd
+          if ($LASTEXITCODE) { throw 'Cloud-disabled proof failed' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: checksums-${{ matrix.copy }}
+          path: checksums/
+          if-no-files-found: error
+          retention-days: 7
+  compare:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checksums-A
+          path: checksums-A
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checksums-B
+          path: checksums-B
+      - name: Compare two hosted builds and local preview baseline
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $baseline = @{
+            'LUMAKI.exe'='7FFA30B23E19A9F92D5AD295C1433522F8476290FC397B79D18067FCC5DEEF82'
+            'LUMAKI-Setup-x64.exe'='92FB295C2656EA425C1A977BD48781F711BAFE52FB11C79FF2C7145F6328C1CA'
+            'LUMAKI-Portable-x64.zip'='C80AC1927E105C47CEADDDD2CA74DDA42852D6042FBE628976AB8627C3F81A60'
+            'Bundle13.exe'='A2F90D237E6F0F4BC1F5656E7E8073850346BCDBA1F468400E4D39A5B11E37A1'
+          }
+          $a = @(Get-Content -Raw -LiteralPath checksums-A/SHA256.json | ConvertFrom-Json)
+          $b = @(Get-Content -Raw -LiteralPath checksums-B/SHA256.json | ConvertFrom-Json)
+          if ($a.Count -ne 4 -or $b.Count -ne 4) { throw 'Unexpected result count' }
+          $rows = foreach ($name in ($baseline.Keys | Sort-Object)) {
+            $x = @($a | Where-Object Artifact -eq $name); $y = @($b | Where-Object Artifact -eq $name)
+            if ($x.Count -ne 1 -or $y.Count -ne 1 -or $x[0].SHA256 -notmatch '^[A-F0-9]{64}$' -or $y[0].SHA256 -notmatch '^[A-F0-9]{64}$') { throw "Invalid result: $name" }
+            [PSCustomObject]@{
+              Artifact=$name; A=$x[0].SHA256; B=$y[0].SHA256
+              HostedEqual=($x[0].SHA256 -eq $y[0].SHA256 -and $x[0].Size -eq $y[0].Size)
+              LocalPreviewEqual=($x[0].SHA256 -eq $baseline[$name] -and $y[0].SHA256 -eq $baseline[$name])
+            }
+          }
+          Get-Content -LiteralPath checksums-A/runner.txt,checksums-B/runner.txt
+          $rows | ConvertTo-Json | Write-Host
+          $rows | ConvertTo-Json | Set-Content -LiteralPath comparison.json -Encoding utf8
+          if ($rows.HostedEqual -contains $false) { throw 'Hosted builds not reproducible' }
+          if ($rows.LocalPreviewEqual -contains $false) { Write-Host 'NOTICE: hosted builds match each other but not all local unsigned preview hashes' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: reproducibility-comparison
+          path: comparison.json
+          if-no-files-found: warn
+          retention-days: 7
