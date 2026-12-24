@@ -1,0 +1,32 @@
+# No generated project binaries, user profiles, credentials, or raw logs.
+*.exe
+*.zip
+*.log
+*.pdb
+*.pfx
+*.pem
+*.key
+*.db
+*.sqlite
+.env
+.env.*
+node_modules/
+deps/
+bin/
+obj/
+ci-artifacts/
+Profile/
+PrivateRuntime/
+Isolated07/
+TestData05/
+Check05C/
+ExtractTest/
+InstallFixture-*/
+Final-*/
+*.flag
+# Keep only the documented third-party SDK DLLs.
+*.dll
+!Microsoft.Web.WebView2.Core.dll
+!Microsoft.Web.WebView2.Wpf.dll
+!WebView2Loader.dll.tools/
+*.nupkg

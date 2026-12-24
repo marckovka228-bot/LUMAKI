@@ -1,0 +1,17 @@
+Upstream pinned public commit: 0433d4a58110148a07bb2bbb6109b96393df3789
+Upstream Benchmark.cs tokens=971
+Upstream Browser.cs tokens=4111
+Upstream Downloads.cs tokens=1007
+Upstream FrameTest.cs tokens=664
+Upstream Greeting.cs tokens=1696
+Upstream Memory.cs tokens=802
+Upstream Program.cs tokens=917
+Upstream Shield.cs tokens=989
+Upstream Smoke.cs tokens=4140
+Upstream Startup.cs tokens=753
+Upstream Tabs.cs tokens=2520
+Archive LUMAKI/v01/Browser.cs tokens=3003 matchStarts=0 longest=0 upstream=
+Archive LUMAKI/v02/Browser.cs tokens=3094 matchStarts=0 longest=0 upstream=
+Archive LUMAKI/v035/Browser.cs tokens=5854 matchStarts=0 longest=0 upstream=
+Current root summary {"localFiles":130,"localTokens":282424,"matchStarts":0,"localFilesMatching":0}
+Method: lexical exact 20-token windows preserving names/literals, ignoring lexical whitespace/comments. Framework boilerplate can match independently. Not a copyright/provenance conclusion, excludes UI artwork, rename/semantic similarities, and other upstream versions. No raw upstream source stored.

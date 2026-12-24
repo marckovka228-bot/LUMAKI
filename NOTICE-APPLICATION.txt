@@ -1,0 +1,8 @@
+﻿LUMAKI Open Source Preview 0.41.1
+Copyright (C) 2026 LUMAKI contributors
+SPDX-License-Identifier: GPL-3.0-only
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License only.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The project grant applies to project-owned source/build/test code and newly generated geometric placeholder assets in this snapshot. It does not relicense the Microsoft SDK, bundled filter lists, third-party code, or previously excluded art/logos. See LICENSE, THIRD_PARTY_NOTICES.md and LICENSE-INVENTORY.tsv. LICENSE.txt and NOTICE.txt are preserved Microsoft SDK documents, not the LUMAKI project license.

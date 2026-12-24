@@ -1,0 +1,14 @@
+﻿# Verified external build toolchain
+
+The source archive does not redistribute compiler or NuGet executable binaries. Restore them from pinned official sources with restore-compiler.cmd (source included). This is a local tool restore, not a system-wide compiler install.
+
+- NuGet CLI 7.0.0, official https://dist.nuget.org/win-x86-commandline/v7.0.0/nuget.exe; SHA-256 DC57EC6280CA531F9265A87446F4D2DDC657E0AA834B5AE0DC8100AC4C55D4D1, Windows Authenticode Valid, Microsoft Corporation.
+- Microsoft.Net.Compilers.Toolset 5.13.0, MIT per its nuspec; official https://www.nuget.org/packages/Microsoft.Net.Compilers.Toolset/5.13.0 and immutable package URL https://api.nuget.org/v3-flatcontainer/microsoft.net.compilers.toolset/5.13.0/microsoft.net.compilers.toolset.5.13.0.nupkg; SHA-256 972D6829F790377DE74906976FCCB1B4BC360C14EA450C0EFF8C72D4E0398A6C.
+- NuGet package verified with NuGet CLI verify -All: Microsoft author fingerprint 9A1B131BEE0605433056A4EA3815478A8E177961A968C6C0027C1093D1FEB630 and timestamped NuGet.org repository countersignature from Microsoft/RoslynTeam. No private signing keys.
+- Within verified package, tasks/net472/csc.exe SHA-256 31708C0795E585ECAE0A979CD4A5D7D5181829980A6EA24C5944FFF9934B1DAB, Windows Authenticode Valid Microsoft Corporation; compiler version 5.13.0-1.26580.3.
+
+Review the restore script, then run `restore-compiler.cmd`. Offline/local verified copies can be supplied as the first and second quoted arguments to restore-compiler.cmd; those paths are not part of the repository. The script checks exact digests, NuGet package signatures and compiler signature, then restores only pinned net472 toolchain files into .tools/. Each build revalidates the package digest and all compiler companion bytes, refuses unexpected toolchain files and does not rely on an arbitrary caller-supplied compiler path. It does not modify user trust stores; certificate validation uses Windows trust. The bootstrap is compiled from build-tools/ToolchainBootstrap.cs using the built-in .NET Framework compiler, then uses a .cmd entry point; no PowerShell execution-policy changes or private config are required. The bootstrap binary is build-only and not distributed.
+
+The build uses Roslyn /deterministic+, /pathmap to a fixed source path, /langversion:5 and fixed Windows .NET Framework references. Portable ZIP entries are written in fixed payload order with timestamp 2000-01-01 UTC and fixed external attributes. This is same-host deterministic unsigned output, not proof of cross-machine reproducibility; Windows framework/metadata and OS/runtime version must be recorded and matched for reproducible CI/independent builds. Signed bytes and signature timestamps necessarily differ from unsigned build outputs. Signing and trusted public updater remain separate.
+
+See POST-LICENSE-QA.md for the actual repeated clean-build hashes for this GPL snapshot. GitHub-hosted CI is not yet executed.

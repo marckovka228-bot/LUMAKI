@@ -1,0 +1,9 @@
+﻿// SPDX-FileCopyrightText: 2026 LUMAKI contributors
+// SPDX-License-Identifier: GPL-3.0-only
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Shipping configuration: cloud sync remains disabled pending staging validation.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

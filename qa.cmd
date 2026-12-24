@@ -1,0 +1,14 @@
+@echo off
+rem SPDX-FileCopyrightText: 2026 LUMAKI contributors
+rem SPDX-License-Identifier: GPL-3.0-only
+cd /d "%~dp0"
+set "fx=%windir%\Microsoft.NET\Framework64\v4.0.30319"
+call compiler-env.cmd
+if errorlevel 1 exit /b 1
+"%LUMAKI_ROSLYN_CSC%" /deterministic+ /pathmap:"%CD%=/_/src" /lib:"%fx%" /langversion:5 /nologo /r:System.Security.dll /target:winexe /win32icon:LUMAKI.ico /platform:x64 /optimize+ /define:QA38,QA40 /out:QA38.exe /resource:Main.xaml /resource:canonical-base.png /r:"%fx%\WPF\PresentationFramework.dll" /r:"%fx%\WPF\WindowsBase.dll" /r:"%fx%\WPF\PresentationCore.dll" /r:System.Xaml.dll /r:Microsoft.Web.WebView2.Core.dll /r:Microsoft.Web.WebView2.Wpf.dll /resource:Aki_shrug_v2.png Browser.cs BetaIdentity41.cs Security40.cs QA40.cs Hub.cs Shell.cs Frame.cs Audit.cs Preferences.cs Commands.cs Check.cs Groups.cs System06.cs Test06.cs Features07.cs Features08.cs Ads08.cs Library09.cs Filters09.cs Test09.cs Looks10.cs Check10.cs Test07.cs /r:System.Web.Extensions.dll /r:"%fx%\WPF\System.Speech.dll" Registration.cs Style11.cs Pins11.cs Rules11.cs Test11.cs Stickers12.cs Runtime12.cs Test12.cs Transfers12.cs Daily12.cs Tabs12.cs Reliability14.cs Check14.cs Security14.cs GuardTests14.cs ReliabilityFix14.cs Suggest15.cs Bar15.cs Sets15.cs Test15.cs Daily15.cs Bookmarks15.cs Extra15.cs Vertical16.cs Buddy16.cs Transfer16.cs Test16.cs TestBackup16.cs Native16.cs Polish16.cs ExtraTest16.cs Journal16.cs Pair17.cs Recent17.cs Media17.cs Test17.cs Reading18.cs Screens18.cs Keys18.cs Test18.cs Local19.cs Power19.cs Site19.cs Test19.cs Gallery20.cs Theme20.cs Utility20.cs Test20.cs Start21.cs Test21.cs State22.cs Test22.cs Filter23.cs Test23.cs Filter40.cs Test40.cs Daily24.cs Test24.cs Privacy25.cs Test25.cs Coord26.cs Shelf26.cs Test26.cs Watch27.cs Picker27.cs Test27.cs Test29.cs Panels30.cs Test30.cs Spaces31.cs Search31.cs Test31.cs Strip32.cs Workflow32.cs Test32.cs Transfer33.cs Test33.cs Desk34.cs Apps34.cs Test34.cs Safety35.cs Test35.cs Welcome36.cs Stable38.cs Cloud38.cs Google384.cs AuthDiagnostic385.cs CloudUI381.cs Native386.cs Cabinet386.cs Feed381.cs Release40.cs ReleaseStore40.cs Sync382.cs Package382.cs QR381.cs /nowarn:0649 /r:System.Net.Http.dll /r:"%fx%\System.Runtime.WindowsRuntime.dll" /r:"%windir%\Microsoft.NET\assembly\GAC_MSIL\System.Runtime\v4.0_4.0.0.0__b03f5f7f11d50a3a\System.Runtime.dll" /r:"%windir%\System32\WinMetadata\Windows.Security.winmd" /r:"%windir%\System32\WinMetadata\Windows.Storage.winmd" /r:"%windir%\System32\WinMetadata\Windows.Foundation.winmd" Test38.cs Updates38.cs DeliveryTest38.cs /resource:Welcome36.xaml /r:System.IO.Compression.dll /r:System.Management.dll /resource:Originals\LUMAKI-Spring.png,LUMAKI-Spring.png /resource:Originals\LUMAKI-Summer.png,LUMAKI-Summer.png /resource:Originals\LUMAKI-Autumn.png,LUMAKI-Autumn.png /resource:Originals\LUMAKI-Winter.png,LUMAKI-Winter.png
+if errorlevel 1 exit /b 1
+
+
+
+
+

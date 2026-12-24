@@ -1,0 +1,196 @@
+﻿<!-- SPDX-FileCopyrightText: 2026 LUMAKI contributors; SPDX-License-Identifier: GPL-3.0-only -->
+<Window UseLayoutRounding="True" SnapsToDevicePixels="True" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="LUMAKI" Background="#101015" Foreground="#F6F4FA" FontFamily="Segoe UI" FontSize="15" MinWidth="690" MinHeight="410" WindowStartupLocation="CenterScreen">
+<Window.Resources>
+<Style TargetType="ScrollBar"><Setter Property="MaxWidth" Value="10"/>
+<Setter Property="Width" Value="9"/>
+<Setter Property="Background" Value="Transparent"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+<Grid Background="Transparent"><Track Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True">
+<Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Name="RailKnob" Margin="1,2" Background="#61596E" CornerRadius="4"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="RailKnob" Property="Background" Value="#FA92C5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+</Track></Grid></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ToolTip"><Setter Property="Background" Value="#292634"/><Setter Property="Foreground" Value="#F6F0F8"/><Setter Property="BorderBrush" Value="#575068"/><Setter Property="MaxWidth" Value="520"/><Setter Property="Padding" Value="10,6"/></Style>
+<Style TargetType="ContextMenu"><Setter Property="Background" Value="#24232F"/><Setter Property="Foreground" Value="#F6F0F8"/><Setter Property="BorderBrush" Value="#575068"/><Setter Property="Padding" Value="5"/></Style>
+<Style TargetType="Slider">
+ <Setter Property="Height" Value="26"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+  <Grid><Border Background="#484457" Height="4" CornerRadius="2"/>
+   <Track Name="PART_Track">
+    <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Background="#EF80B9" Height="4" CornerRadius="2"/></Grid></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+    <Track.Thumb><Thumb Width="16" Height="16" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="16" Height="16" Fill="#FF91C6" Stroke="#281D2C" StrokeThickness="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+    <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+   </Track>
+  </Grid></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="Button"><Setter Property="HorizontalContentAlignment" Value="Center"/>
+<Setter Property="Background" Value="#252532"/><Setter Property="Foreground" Value="White"/>
+<Setter Property="Padding" Value="10,7"/><Setter Property="Margin" Value="2"/>
+<Setter Property="Cursor" Value="Hand"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border Name="Shell" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"><ContentPresenter Name="Face" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Shell" Property="Background" Value="#485F64"/><Setter TargetName="Face" Property="TextElement.Foreground" Value="#FFFFFF"/><Setter TargetName="Shell" Property="BorderBrush" Value="#67F5A4"/><Setter TargetName="Shell" Property="BorderThickness" Value="1"/></Trigger>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shell" Property="Background" Value="#544258"/><Setter TargetName="Face" Property="TextElement.Foreground" Value="#FFFFFF"/></Trigger>
+<Trigger Property="IsPressed" Value="True"><Setter TargetName="Shell" Property="Opacity" Value=".55"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Shell" Property="Opacity" Value=".38"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="TextBox">
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" CornerRadius="5"><ScrollViewer Name="PART_ContentHost" Focusable="False"/></Border></ControlTemplate></Setter.Value></Setter><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="White"/><Setter Property="CaretBrush" Value="#67F5A4"/><Setter Property="BorderThickness" Value="0"/><Setter Property="VerticalContentAlignment" Value="Center"/><Style.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#67F5A4"/><Setter Property="BorderThickness" Value="0,0,0,2"/></Trigger></Style.Triggers></Style>
+<Style x:Key="Choose27" TargetType="CheckBox"><Setter Property="Template"><Setter.Value>
+<ControlTemplate TargetType="CheckBox">
+<DockPanel Background="Transparent"><Border Name="Mark27" Width="17" Height="17" VerticalAlignment="Center" BorderThickness="1" BorderBrush="#8F86A1" Background="#161622" CornerRadius="5">
+<Path Name="Check27" Stroke="#101015" StrokeThickness="2" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden" Data="M 0,4 L 4,8 11,0"/></Border>
+<ContentPresenter Margin="{TemplateBinding Padding}"/></DockPanel>
+<ControlTemplate.Triggers>
+<Trigger Property="IsChecked" Value="True"><Setter TargetName="Mark27" Property="Background" Value="#67F5A4"/><Setter TargetName="Mark27" Property="BorderBrush" Value="#67F5A4"/><Setter TargetName="Check27" Property="Visibility" Value="Visible"/></Trigger>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Mark27" Property="BorderBrush" Value="#FF70B8"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="Menu293" TargetType="ContextMenu">
+ <Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontSize" Value="13"/>
+ <Setter Property="Foreground" Value="#F8F7FC"/><Setter Property="HasDropShadow" Value="False"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
+  <Border x:Name="Sheet293" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="5">
+   <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" CanContentScroll="False" Focusable="False" MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea},Path=Height}">
+    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+   </ScrollViewer>
+  </Border>
+ </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style x:Key="Divider293" TargetType="Separator"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator">
+ <Border Height="1" Margin="9,4" Background="{DynamicResource Line293}"/>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="Choice293" TargetType="MenuItem">
+ <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+ <Setter Property="Foreground" Value="#F8F7FC"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+  <Border x:Name="Plate293" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="5" Padding="10,7" Margin="0,1">
+   <Grid MinWidth="146" MaxWidth="380">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <ContentPresenter x:Name="Mark293" ContentSource="Icon" Margin="0,0,10,0" VerticalAlignment="Center"/>
+    <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" TextElement.FontSize="13"/>
+    <TextBlock x:Name="Hint293" Grid.Column="2" Text="{TemplateBinding InputGestureText}" Margin="22,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="#C6C5D3"/>
+    <TextBlock x:Name="Tick293" Grid.Column="3" Visibility="Collapsed" Text="✓" Foreground="{DynamicResource Key293}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+    <TextBlock x:Name="Arrow293" Grid.Column="4" Visibility="Collapsed" Text="›" Margin="14,-2,0,-2" FontSize="18" VerticalAlignment="Center"/>
+    <Popup x:Name="PART_Popup" Placement="Right" PlacementTarget="{Binding ElementName=Plate293}" IsOpen="{Binding IsSubmenuOpen,RelativeSource={RelativeSource TemplatedParent},Mode=OneWay}" AllowsTransparency="True" Focusable="False" PopupAnimation="None" HorizontalOffset="-2">
+     <Border x:Name="Sub293" Background="{DynamicResource Base293}" BorderBrush="{DynamicResource Line293}" BorderThickness="1" CornerRadius="8" Padding="5">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False" MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea},Path=Height}">
+       <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+      </ScrollViewer>
+     </Border>
+    </Popup>
+   </Grid>
+  </Border>
+  <ControlTemplate.Triggers>
+   <Trigger Property="Icon" Value="{x:Null}"><Setter TargetName="Mark293" Property="Visibility" Value="Collapsed"/></Trigger>
+   <Trigger Property="InputGestureText" Value=""><Setter TargetName="Hint293" Property="Visibility" Value="Collapsed"/></Trigger>
+   <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tick293" Property="Visibility" Value="Visible"/></Trigger>
+   <Trigger Property="HasItems" Value="True"><Setter TargetName="Arrow293" Property="Visibility" Value="Visible"/></Trigger>
+   <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate293" Property="Background" Value="{DynamicResource Over293}"/></Trigger>
+   <Trigger Property="IsFocused" Value="True"><Setter TargetName="Plate293" Property="Background" Value="{DynamicResource Over293}"/></Trigger>
+   <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Plate293" Property="Background" Value="{DynamicResource Over293}"/></Trigger>
+   <Trigger Property="IsSubmenuOpen" Value="True"><Setter TargetName="Plate293" Property="Background" Value="{DynamicResource Over293}"/></Trigger>
+   <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Plate293" Property="BorderBrush" Value="{DynamicResource Key293}"/></Trigger>
+   <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#AAA9BA"/><Setter TargetName="Plate293" Property="Background" Value="Transparent"/><Setter TargetName="Mark293" Property="Opacity" Value="0.65"/></Trigger>
+  </ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter>
+</Style></Window.Resources>
+<DockPanel Name="Root" Background="#101015">
+<Grid Name="Strip" DockPanel.Dock="Top" Height="49" Margin="0,0,0,4">
+<Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto" Name="TabWidth"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+<StackPanel Orientation="Horizontal" Margin="14,4,18,0" VerticalAlignment="Center">
+<Path Data="M 1 2 L 10 9 M 1 2 L 4 16 L 11 21" Stroke="#FF70B8" StrokeThickness="2.8" StrokeLineJoin="Round"/>
+<Path Margin="-1,0,9,0" Data="M 11 2 L 2 9 M 11 2 L 8 16 L 1 21" Stroke="#67F5A4" StrokeThickness="2.8" StrokeLineJoin="Round"/>
+<TextBlock Name="Brand" FontSize="14" Text="LUMAKI" Foreground="#F5E5EF" FontWeight="Bold" VerticalAlignment="Center"/>
+</StackPanel>
+<ScrollViewer Grid.Column="1" Name="TabScroll" Margin="0,4,0,0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" VerticalAlignment="Center"><StackPanel Name="Tabs" Orientation="Horizontal"/></ScrollViewer>
+<StackPanel Grid.Column="2" Orientation="Horizontal" Name="AddBox12" VerticalAlignment="Center"><Button Name="Layout16" Visibility="Collapsed" FontFamily="Segoe MDL2 Assets" Content="&#xE8A9;" AutomationProperties.Name="Расположение вкладок" Background="Transparent" Padding="6,6" Margin="1,4,1,0"/><Button Name="OpenTabs12" Visibility="Collapsed" FontFamily="Segoe MDL2 Assets" Content="&#xE70D;" ToolTip="Вкладки и подборки (Ctrl+Shift+A)" Background="Transparent" Padding="8,7" Margin="2,4,1,0"/><Button Name="Add" Margin="5,4,5,0" Content="＋" ToolTip="Новая вкладка (Ctrl+T)"/>
+</StackPanel><Border Grid.Column="3" Name="TabGap291" Background="Transparent"/><StackPanel Grid.Column="4" Orientation="Horizontal" Name="SystemButtons" VerticalAlignment="Top">
+<Button Name="MinWin" ToolTip="Свернуть"/><Button Name="MaxWin" ToolTip="Развернуть"/><Button Name="CloseWin" ToolTip="Закрыть окно (Alt+F4)"/>
+</StackPanel>
+</Grid>
+<DockPanel DockPanel.Dock="Top" Name="Toolbar" Margin="10,0,10,9">
+<Button Name="RailToggle" ToolTip="Показать или скрыть боковую панель"/><Button Name="Back" Content="←" ToolTip="Назад"/><Button Name="Next" Content="→" ToolTip="Вперёд"/><Button Name="Refresh" Content="↻" ToolTip="Обновить (F5)"/><Button Name="Home" Content="⌂" ToolTip="Домой"/>
+<Button Name="Menu" DockPanel.Dock="Right" ToolTip="Меню LUMAKI (Alt+F)"/><Button Name="Account386" FontFamily="Segoe MDL2 Assets" Content="&#xE77B;" ToolTip="Профиль и аккаунт" AutomationProperties.Name="Профиль и аккаунт" DockPanel.Dock="Right" Width="34" Padding="4" FontSize="16"/><TextBlock Name="Due34" DockPanel.Dock="Right" Visibility="Collapsed" Margin="3,0,3,0" Foreground="#67F5A4" VerticalAlignment="Center"/><Button Name="Downloads" DockPanel.Dock="Right" ToolTip="Загрузки (Ctrl+J)"/><Button Name="Star" DockPanel.Dock="Right" Content="☆" ToolTip="Закладка (Ctrl+D)" Foreground="#FF70B8" FontSize="17"/>
+<Button Name="Shield" DockPanel.Dock="Right" ToolTip="Приватность и защита"/><Button Visibility="Collapsed" Name="Library" DockPanel.Dock="Right" Content="☰" ToolTip="Закладки и история"/>
+<Button Name="Go" DockPanel.Dock="Right" Content="➜" Background="#67F5A4" Foreground="#101015" ToolTip="Перейти"/>
+<Button Name="Identity31" DockPanel.Dock="Right" Background="#352D43" Padding="6,2" FontSize="12" Visibility="Collapsed"/><Border Name="AddressBox10" Background="#242431" CornerRadius="10" Margin="6,2" Padding="12,0"><DockPanel><Button Name="ProviderBar" Padding="5,1" Background="Transparent"/><TextBlock FontFamily="Segoe MDL2 Assets" Name="Scheme" VerticalAlignment="Center" Foreground="#67F5A4" Margin="0,0,10,0"/><Button Name="Zoom" DockPanel.Dock="Right" FontSize="12" Padding="4,0" ToolTip="Сбросить масштаб" Visibility="Collapsed"/><TextBox Name="Address" ToolTip="Адрес или поиск (Ctrl+L)"/></DockPanel></Border>
+</DockPanel>
+<DockPanel DockPanel.Dock="Top" Name="PopupBox" Visibility="Collapsed" Background="#35263A" Margin="8,0,8,4"><Button DockPanel.Dock="Right" Name="Discard" Content="Отклонить"/><Button DockPanel.Dock="Right" Name="Accept" Content="Открыть вкладку"/><TextBlock Name="Destination" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
+<StackPanel DockPanel.Dock="Top" Name="BookmarksBar" Margin="12,0,12,4" Orientation="Horizontal" Visibility="Collapsed"/><ProgressBar Name="Busy" DockPanel.Dock="Top" IsIndeterminate="False" Value="100" Height="2" BorderThickness="0" Visibility="Collapsed" Foreground="#67F5A4" Background="#282434"/>
+<DockPanel Name="SearchBar" DockPanel.Dock="Top" Visibility="Collapsed" Margin="14,0,14,6">
+<Border Background="#252532" CornerRadius="9" Padding="10,4" Margin="2" Width="212"><DockPanel><TextBlock FontFamily="Segoe MDL2 Assets" Foreground="#7FEEAF" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,9,0"/><TextBox Name="Term" ToolTip="Найти на странице"/></DockPanel></Border>
+<Button Name="Exact15" Content="Aa" ToolTip="Учитывать регистр" AutomationProperties.Name="Учитывать регистр"/><Button Name="Word15" Content="[аб]" ToolTip="Только целые слова" AutomationProperties.Name="Только целые слова"/>
+<Button Name="PrevHit" Content="↑" ToolTip="Предыдущее (Shift+F3)"/><Button Name="NextHit" Content="↓" ToolTip="Следующее (F3)"/><Button Name="EndFind" Content="×" ToolTip="Закрыть поиск"/><TextBlock Name="Count" VerticalAlignment="Center" Margin="8,0"/>
+</DockPanel>
+<TextBlock DockPanel.Dock="Top" Name="Status" Foreground="#FF70B8" Margin="16,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+<Border Name="Alert16" DockPanel.Dock="Top" Background="#263E38" CornerRadius="10" Margin="8,0,8,6" Visibility="Collapsed"><DockPanel><Button DockPanel.Dock="Right" Name="HideAlarm16" Content="×" AutomationProperties.Name="Закрыть напоминание"/><TextBlock Name="Alarm16" Foreground="#9BF0BB" VerticalAlignment="Center" Margin="12,0" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
+<Border Name="Look10" DockPanel.Dock="Right" Background="#191922" CornerRadius="15" Width="332" Padding="12,12,12,8" Margin="5,2,7,7" Visibility="Collapsed">
+<DockPanel>
+<DockPanel DockPanel.Dock="Top" Margin="4,0,0,10"><Button Name="LookClose10" DockPanel.Dock="Right" Content="×" ToolTip="Закрыть оформление · Esc" FontSize="18" Padding="10,2"/><TextBlock FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" Text="Оформление"/></DockPanel>
+<UniformGrid DockPanel.Dock="Top" Columns="2" Name="Modes10" Margin="0,0,0,7"/>
+<UniformGrid DockPanel.Dock="Top" Columns="3" Name="Sections10" Margin="0,0,0,9"/>
+<Button Name="LookReset10" Content="Сбросить оформление…" FontSize="12" Foreground="#DEBECE" Background="Transparent" DockPanel.Dock="Bottom"/>
+<ScrollViewer Name="LookScroll10" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"><ScrollViewer.Resources><Style TargetType="ScrollBar"><Setter Property="MaxWidth" Value="10"/><Setter Property="Width" Value="7"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#52485B" CornerRadius="3"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter></Style></ScrollViewer.Resources><StackPanel Name="Options10" Margin="2,2,5,10"/></ScrollViewer>
+</DockPanel></Border>
+<DockPanel DockPanel.Dock="Left" Width="40" Name="Rail" Margin="5,3,5,5">
+<Button Name="Settings" DockPanel.Dock="Bottom" ToolTip="Настройки"/><Button Name="Palette10" AutomationProperties.Name="Оформление" DockPanel.Dock="Bottom" FontFamily="Segoe MDL2 Assets" Content="&#xE790;" ToolTip="Оформление" Padding="4,8" Background="Transparent"/><Button Name="Game" DockPanel.Dock="Bottom" ToolTip="Игровой режим · без анимации Люмо, сон фоновых вкладок"/>
+<ScrollViewer Name="RailScroll21" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel><Button Name="Profiles07" ToolTip="Локальные профили"/><Button Name="Buddy16" ToolTip="Люмо · локальные инструменты" AutomationProperties.Name="Люмо" Background="Transparent" Foreground="#67F5A4" Content="&#xE8BD;" FontFamily="Segoe MDL2 Assets" Padding="4,9"/><Button Name="Hub" ToolTip="Фурри-хаб"/><Button Name="Favorites" ToolTip="Закладки"/><Button Name="Journal" ToolTip="История (Ctrl+H)"/><Button Name="Transfers" ToolTip="Загрузки"/><Button Name="Sessions" ToolTip="Прошлые вкладки"/><Button Name="Magnify" ToolTip="Найти на странице (Ctrl+F)"/><Button Name="Passwords" ToolTip="Пароли и автозаполнение"/><Button Name="Undo" ToolTip="Вернуть вкладку (Ctrl+Shift+T)"/><StackPanel Name="Dock11"/><Button Name="Plus11" ToolTip="Закрепить сайт" Content="＋" Foreground="#67F5A4"/></StackPanel></ScrollViewer>
+</DockPanel>
+<Border Name="Column16" DockPanel.Dock="Left" Width="229" Background="#191924" CornerRadius="12" Padding="6" Margin="3,2,5,7" Visibility="Collapsed"><DockPanel>
+<DockPanel DockPanel.Dock="Top"><Button DockPanel.Dock="Right" Name="Shrink16" FontFamily="Segoe MDL2 Assets" Width="34" Padding="4,7" AutomationProperties.Name="Размер вкладок"/><Button Name="Spaces16" Background="#32293B" Foreground="#FFAFD7" FontSize="13" Padding="5,6"/></DockPanel>
+<Border DockPanel.Dock="Top" Name="SearchWrap16" Background="#101019" CornerRadius="9" Margin="1,6,1,6"><TextBox Name="Search16" Padding="9,7" FontSize="13" AutomationProperties.Name="Поиск вкладок"/></Border>
+<Button DockPanel.Dock="Top" Name="New16" Foreground="#90F2BF" Background="#203832" FontSize="13" Padding="4,6" AutomationProperties.Name="Новая вкладка"/>
+<ScrollViewer Name="Scroll29" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Rows16" Margin="1,4,1,0"/></ScrollViewer>
+</DockPanel></Border>
+<Border Name="Side" DockPanel.Dock="Left" Width="316" Background="#1B1B26" CornerRadius="14" Margin="0,2,6,6" Visibility="Collapsed" Padding="12">
+<DockPanel><DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><Button Name="Dismiss" DockPanel.Dock="Right" Content="×" ToolTip="Скрыть панель"/><TextBlock Name="PanelTitle" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold" Foreground="#67F5A4"/></DockPanel>
+<ScrollViewer Name="SideScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><ScrollViewer.Resources><Style TargetType="ScrollBar"><Setter Property="MaxWidth" Value="10"/><Setter Property="Width" Value="8"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#66506A" CornerRadius="3" Margin="2,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter></Style></ScrollViewer.Resources><StackPanel Name="Items"/></ScrollViewer></DockPanel>
+</Border>
+<Grid>
+<Grid Name="Views"/>
+<Grid Name="Start">
+<Grid.Background><RadialGradientBrush RadiusX=".68" RadiusY=".65"><GradientStop Color="#261C30"/><GradientStop Color="#101015" Offset="1"/></RadialGradientBrush></Grid.Background>
+<Border Name="Season11"/><Image Name="Wallpaper" Stretch="UniformToFill" Opacity=".32"/><TextBlock Name="Clock" FontSize="16" FontWeight="SemiBold" Margin="24,18" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#DBD8EA"/><CheckBox Visibility="Collapsed" Name="Motion"/>
+<Viewbox Name="Body11" StretchDirection="DownOnly" Margin="24,48,24,48">
+<StackPanel Width="630"><Viewbox StretchDirection="DownOnly"><Grid Name="Duo11" Height="208" ClipToBounds="True" Width="630"><Image Name="Aki" VerticalAlignment="Top" Width="212" HorizontalAlignment="Left" Margin="73,0,0,0" RenderOptions.BitmapScalingMode="HighQuality"/><Image Name="UserA12" VerticalAlignment="Top" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/><Image Name="UserB12" VerticalAlignment="Top" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/><Grid Name="Projector12" Height="208" Width="600" VerticalAlignment="Top" HorizontalAlignment="Left">
+<Grid Height="194">
+<Border Background="#292A3B" BorderBrush="#59596C" BorderThickness="1" Width="130" Height="25" CornerRadius="12" VerticalAlignment="Bottom" Margin="0,0,0,-8"><StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="15,0,0,4"><Ellipse Width="5" Height="5" Fill="#67F5A4"/><Rectangle Margin="9,0,0,0" Width="23" Height="3" Fill="#101015"/></StackPanel></Border><Ellipse Width="128" Height="21" Fill="#1E423A" Stroke="#67F5A4" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+<Path Data="M 269,178 L 232,85 L 368,85 L 331,178 Z"><Path.Fill><LinearGradientBrush StartPoint="0,1" EndPoint="0,0"><GradientStop Color="#9067F5A4"/><GradientStop Color="#0067F5A4" Offset="1"/></LinearGradientBrush></Path.Fill></Path>
+<Ellipse Width="68" Height="7" Fill="#67F5A4" VerticalAlignment="Bottom" Margin="0,0,0,12"/>
+<Grid Name="Lumo" Margin="0,8,0,28" Opacity=".84">
+<Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+<Path Name="Fox" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#67F5A4" StrokeThickness="4" Fill="#3067F5A4" Data="M 30,80 L 8,6 65,52 95,52 152,6 130,80 140,100 80,138 20,100 Z M 48,90 L 63,94 M 97,94 L 112,90 M 75,110 L 85,110"/>
+<Image Name="Art" RenderOptions.BitmapScalingMode="HighQuality"><Image.Effect><DropShadowEffect ShadowDepth="0" Color="#67F5A4" BlurRadius="14" Opacity=".8"/></Image.Effect></Image><Rectangle Name="Glow" Fill="#67F5A4" Opacity=".42"/>
+</Grid></Grid></Grid></Grid></Viewbox>
+<TextBlock Name="Word11" Margin="0,2,0,8" HorizontalAlignment="Center" FontSize="48" FontWeight="Bold"><Run Foreground="#67F5A4">LUM</Run><Run Foreground="#FF70B8">AKI</Run></TextBlock>
+<TextBlock Name="Sub11" Text="Аки и Люмо  ·  Фурри-хаб" Foreground="#CDC4D4" HorizontalAlignment="Center" Margin="0,6,0,21" FontSize="17"/>
+<Border Name="SearchBox10" CornerRadius="19" Background="#24232F" BorderBrush="#534057" BorderThickness="1" Padding="16,6,6,6"><DockPanel>
+<Button Name="Find" DockPanel.Dock="Right" Background="#FF70B8" Foreground="#101015" FontWeight="SemiBold" Content="Найти"/>
+<Button Name="ProviderHome" Padding="6,2" Background="Transparent"/><Grid><TextBlock Name="Hint" FontSize="17" Text="Поиск DuckDuckGo или адрес сайта" Foreground="#ACA7BD" VerticalAlignment="Center"/><TextBox Name="Query" FontSize="17"/></Grid>
+</DockPanel></Border>
+<WrapPanel Name="Pins" MaxWidth="432" HorizontalAlignment="Center" Margin="0,17,0,12"/>
+<Button Name="Edit" Content="Управление ссылками" FontSize="15" Background="Transparent" Foreground="#C6BFD3" HorizontalAlignment="Center"/>
+</StackPanel></Viewbox>
+<Viewbox Name="Widgets11" StretchDirection="DownOnly" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="14,0,154,12"><StackPanel Orientation="Horizontal" Name="Cards11"/></Viewbox>
+<Border Name="Hello11" Visibility="Collapsed" Background="#EE152824" CornerRadius="16" VerticalAlignment="Top" Margin="0,48,0,0" HorizontalAlignment="Center" Padding="14,5"><StackPanel Orientation="Horizontal"><Image Name="Mini11" Width="50" Height="52"/><TextBlock VerticalAlignment="Center" Text="Люмо на связи  ·  Добро пожаловать!" Foreground="#89FFCE"/></StackPanel></Border>
+
+</Grid>
+<Grid Name="Prefs" Visibility="Collapsed" Background="#14141D">
+<Grid.ColumnDefinitions><ColumnDefinition Width="216"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Border Background="#1B1B26" Padding="12,20,12,10"><DockPanel>
+<TextBlock DockPanel.Dock="Top" Text="Настройки" FontSize="22" FontWeight="SemiBold" Margin="12,0,0,20"/>
+<Button DockPanel.Dock="Bottom" Name="DonePrefs" Content="←   Назад в браузер" Foreground="#67F5A4"/>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="Cats"/></ScrollViewer>
+</DockPanel></Border>
+<DockPanel Grid.Column="1" Margin="24,20,22,12" MaxWidth="800">
+<Border DockPanel.Dock="Top" Padding="14,10" CornerRadius="12" Background="#242432" BorderBrush="#464359" BorderThickness="1" Margin="0,0,0,20">
+<DockPanel><TextBlock DockPanel.Dock="Left" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="0,3,12,0" Foreground="#67F5A4"/>
+<Grid><TextBlock Name="FilterHint" Text="Настройки и команды" IsHitTestVisible="False" Foreground="#B0AFC1"/><TextBox Name="Filter" AutomationProperties.Name="Поиск настроек и команд" MaxLength="100"/></Grid></DockPanel>
+</Border>
+<ScrollViewer Name="PrefScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Cards" Margin="0,0,8,0"/></ScrollViewer>
+</DockPanel></Grid></Grid></DockPanel></Window>
+
+
+
+

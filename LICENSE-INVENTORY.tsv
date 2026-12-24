@@ -1,0 +1,9 @@
+﻿component	version	SPDX-license	license_evidence
+LUMAKI-own-source	0.41.1	GPL-3.0-only	owner confirmed; LICENSE
+Neutral generated placeholder assets	1	GPL-3.0-only	project geometric placeholders; generator included
+Microsoft.Web.WebView2 SDK redistributable	1.0.4402.50	BSD-3-Clause	LICENSE.txt; NOTICE.txt
+uAssets ads/privacy data	pinned SHA snapshots	GPL-3.0-only	uAssets-notice.txt; upstream LICENSE
+EasyList data	202612222010	GPL-3.0-or-later OR CC-BY-SA-3.0	upstream also permits later CC versions; source header; GPL option proposed
+AdAway default blocklist data	pinned SHA snapshot	CC-BY-3.0	source header attribution
+Klever reference (not bundled)	0433d4a58110148a07bb2bbb6109b96393df3789	NOASSERTION	upstream own-code license not selected
+Microsoft.Net.Compilers.Toolset (build-only; not distributed)	5.13.0	MIT	upstream signed NuGet nuspec; TOOLCHAIN.md

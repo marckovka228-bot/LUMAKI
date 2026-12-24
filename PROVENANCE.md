@@ -1,0 +1,10 @@
+﻿# Provenance scope and findings
+
+Prior implementation lineage: local archived browser source milestones v01, v02, v035 and current RC 0.41.0 were compared to the exact public upstream Klever commit 0433d4a58110148a07bb2bbb6109b96393df3789 (11 C# files). Current root scope was 130 files / 282,424 lexical tokens. No exact matching 20-token sequence was found in the current root C# or three archived Browser.cs samples, preserving identifiers/literals and ignoring whitespace/comments. No raw upstream source was retained or distributed.
+
+This is evidence against direct textual copying in the checked corpus, NOT a proof of independent legal provenance. The heuristic misses renamed or semantic derivation, other upstream versions, UI concepts and art. Klever's THIRD_PARTY.md explicitly says no separate license for its own code was selected. The owner confirmed the right to license LUMAKI's own code under GPL-3.0-only. This does not confer any rights to Klever or other external code. Any unlicensed material must remain excluded or be independently verified before publication.
+
+Original PNG/ICO and previously branded artwork are excluded; their filenames are retained only as build compatibility placeholders. Source generator release-tools/GeneratePlaceholderAssets.cs creates geometric neutral assets without external artwork. Do not reintroduce any prior Fault11 logo, character art or wallpapers without verified public redistribution rights.
+Real Firebase project ID/number/API key and desktop OAuth ID have been removed; source-only preview cloud production constructor and UI are disabled. Synthetic mock test fixture identifiers are demo placeholders. Cloud sync and remote update remain disabled. No private profile, credentials, SMTP, previous compiled applications, raw QA logs or emulator caches included.
+
+Candidate public package is a clean local snapshot, not an actual public release. The official GPL-3.0-only grant for project-owned code is recorded in LICENSE. No external publication or submission was made. See build inputs, candidate SPDX/license inventory, and QA summary.

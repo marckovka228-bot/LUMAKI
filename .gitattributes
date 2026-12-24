@@ -1,0 +1,2 @@
+# Preserve exact snapshot bytes for SOURCE-MANIFEST.sha256; no checkout line-ending conversions.
+* -text

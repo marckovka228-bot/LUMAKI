@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# DRAFT ONLY. Move to .github/workflows/build.yml after owner approval.
+name: Unsigned Windows preview reproducibility gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Verify source manifest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($line in Get-Content -LiteralPath 'SOURCE-MANIFEST.sha256') {
+            if ($line -notmatch '^([A-Fa-f0-9]{64})  (.+)$') { throw 'Malformed source manifest' }
+            $hash = $Matches[1]; $file = $Matches[2]
+            if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $hash) { throw "Source mismatch: $file" }
+          }
+      - name: Two fresh unsigned builds
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'lumaki-source.zip'
+          git archive --format=zip --output=$zip HEAD
+          if ($LASTEXITCODE) { throw 'Source archive failed' }
+          $paths = @()
+          foreach ($label in @('A','B')) {
+            $dir = Join-Path $env:RUNNER_TEMP ('lumaki-fresh-'+$label)
+            New-Item -ItemType Directory -Path $dir | Out-Null
+            Expand-Archive -LiteralPath $zip -DestinationPath $dir
+            Push-Location $dir
+            try {
+              cmd.exe /c restore-compiler.cmd
+              if ($LASTEXITCODE) { throw 'Pinned tool restore failed' }
+              cmd.exe /c package.cmd
+              if ($LASTEXITCODE) { throw 'Compile failed' }
+            } finally { Pop-Location }
+            $paths += $dir
+          }
+          foreach ($n in @('LUMAKI.exe','LUMAKI-Setup-x64.exe','LUMAKI-Portable-x64.zip','Bundle13.exe')) {
+            if ((Get-FileHash (Join-Path $paths[0] $n)).Hash -ne (Get-FileHash (Join-Path $paths[1] $n)).Hash) { throw "Determinism mismatch: $n" }
+          }
+          Push-Location $paths[0]
+          try {
+            cmd.exe /c qa.cmd
+            if ($LASTEXITCODE) { throw 'QA compilation failed' }
+            cmd.exe /c verify-cloud-disabled.cmd
+            if ($LASTEXITCODE) { throw 'Cloud proof failed' }
+          } finally { Pop-Location }
+          New-Item -ItemType Directory -Path ci-artifacts | Out-Null
+          Copy-Item -LiteralPath (Join-Path $paths[0] 'LUMAKI-Setup-x64.exe'),(Join-Path $paths[0] 'LUMAKI-Portable-x64.zip') -Destination ci-artifacts
+          Get-ChildItem -LiteralPath ci-artifacts -File | ForEach-Object {
+            (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash + '  ' + $_.Name
+          } | Set-Content -LiteralPath ci-artifacts/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-preview
+          path: ci-artifacts/
+          if-no-files-found: error
